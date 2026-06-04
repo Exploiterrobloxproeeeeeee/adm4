@@ -1,0 +1,14 @@
+local Workspace = game:GetService("Workspace")
+local contentPartsFolder = Workspace:WaitForChild("Map"):WaitForChild("Content"):WaitForChild("Parts")
+
+local function checkAndDelete(child)
+	if child.Name == "TeamBarrier" then
+		child:Destroy()
+	end
+end
+
+for _, child in ipairs(contentPartsFolder:GetChildren()) do
+	checkAndDelete(child)
+end
+
+contentPartsFolder.ChildAdded:Connect(checkAndDelete)
